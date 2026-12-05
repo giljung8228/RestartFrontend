@@ -49,19 +49,30 @@ type: 작업 내용
 |---|---|
 | main | 안정화된 코드 |
 | develop | 개발 코드 통합 |
-| feature/RestartFrontend-{issueNumber} | 작업 브랜치 |
+| {type}/{작업 영역} | 작업 브랜치 |
 
 - 작업 브랜치는 develop에서 생성한다.
-- Issue 번호를 기준으로 브랜치 이름을 작성한다.
+- type은 Commit Convention의 type을 사용한다.
+- 비슷한 작업은 같은 브랜치 이름을 사용한다.
 - main, develop에 직접 커밋하지 않는다.
 - PR을 통해 코드를 병합한다.
-- 병합이 완료된 작업 브랜치는 삭제한다.
+- 병합이 완료된 작업 브랜치는 삭제하고, 다음 작업 때 최신 develop에서 같은 이름으로 다시 생성한다.
+- 병합된 브랜치에 이어서 커밋하지 않는다.
 
 ### Example
 
-- feature/RestartFrontend-1
-- feature/RestartFrontend-2
-- feature/RestartFrontend-3
+- chore/setup
+- feat/member
+- feat/auth
+- docs/readme
+
+### 작업 시작
+
+```bash
+git checkout develop
+git pull
+git checkout -b chore/setup
+```
 
 ## 4. Development Workflow
 
